@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Everywhere unbalanced point sets in the plane
+  description: >-
+    For every sufficiently large n there are n points in the integer lattice
+    such that, for every line through two of the points, the numbers of
+    points strictly on the two sides differ by at least
+    log₂ log₂ n − 2 log₂ log₂ log₂ n − O(1).
+  authors: ["Jeck Lim"]
+  responsible_maintainers: ["Jeck Lim"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: Everywhere unbalanced point sets in the plane
+    type: paper
+    location: Unpublished manuscript, Theorem 1.1, first assertion
+    relationship: formalizes
+
+status:
+  scope: >-
+    The lattice assertion in Theorem 1.1 is proved for all sufficiently
+    large n. This includes the rational drawing, the rank argument,
+    compensation, duality, padding and the logarithmic estimate.
+    Pinchasi's upper bound, the resulting two-sided asymptotic and the
+    sharper constant in the intermediate size estimate are outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib v4.35.0-rc2 for the original development,
+        upgraded to v4.36.0, with the Palomar project template and Lake Comparator
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: cloud environment
+      prompting_notes: Set up the project, state the main result, then begin formalizing its proof.
+  spend_usd: not tracked
+  notes: >-
+    The user supplied the manuscript and project requirements. Codex drafted
+    the Lean statement and project files, developed the proof, and ran Lean
+    and Comparator. The deliberate placeholder in Challenge.lean is excluded
+    from the proof counts.
+
+fidelity:
+  divergences: >-
+    The additive O(1) is expressed by a uniform real constant.
+    The separate asymptotic consequence is omitted. The proof uses
+    parallel padding, a coarser compensation bound and an integral
+    recursion depth. The affine array uses rational supporting lines in
+    place of derivatives. The lower chain uses a different strip and allows
+    the two reference lines to cross it at different times. The final bend
+    uses rational displacements computed from the original vertex times.
+    Each infinite end uses a single full-width block.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: >-
+    Codex compared the Lean statement with the first assertion of
+    Theorem 1.1 and checked the definitions of orientation and imbalance.
+    Comparator accepted the proof against Challenge.lean in both default
+    and paranoid modes, including the Nanoda and con-ron checks. The main
+    theorem depends only on propext, Classical.choice and Quot.sound.
+    No independent human review of the mathematical correspondence is recorded.
+
+alignment:
+  namespace: Unbalanced
+  statements:
+    - source: Theorem 1.1, first assertion
+      lean: Unbalanced.main_result
+      module: Solution
+      status: proved
+      note: Strict half-planes are encoded by opposite determinant signs.
+
+acknowledgements: Lean, Mathlib and PalomarTemplate.

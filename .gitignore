@@ -1,0 +1,9 @@
+/.lake/
+/paper/
+
+# Local credentials and agent state
+/.aws/
+/.agents/
+/.codex/
+.env
+.env.local
